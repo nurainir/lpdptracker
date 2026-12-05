@@ -1,0 +1,19 @@
+# Output skrip
+first_author_affiliations.csv
+openalex_affiliations.csv
+
+# Rahasia (API key SerpApi / OpenAlex)
+.env
+.env.*
+!.env.example
+
+# Analisis kode
+.scannerwork/
+
+# Editor & OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db

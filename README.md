@@ -22,6 +22,14 @@ Skrip ini digunakan untuk memvalidasi data yang didapat dari langkah pertama den
 * **Fungsi**: Mencari profil peneliti berdasarkan nama yang ditemukan di `lpdp2.sh` untuk melihat afiliasi mereka yang terdaftar secara *real-time* di Google Scholar.
 * **Tujuan**: Memastikan apakah afiliasi yang tercatat di jurnal (masa lalu) berbeda dengan afiliasi yang tercatat di profil Google Scholar (masa sekarang).
 
+### 3. `openalex.sh` (Alternatif Gratis)
+
+Skrip ini menjadi alternatif `scholar.sh` tanpa SerpApi.
+
+* **Sumber Data**: OpenAlex API.
+* **Fungsi**: Mencari profil peneliti berdasarkan ORCID (atau nama) dari hasil `lpdp.sh`, lalu menampilkan institusi terakhir dan riwayat afiliasi beserta kode negara dan tahunnya.
+* **Tujuan**: Sama seperti `scholar.sh`, tetapi gratis dan lebih akurat karena memakai ORCID.
+
 ---
 
 ## 🛠 Prasyarat
@@ -54,6 +62,13 @@ chmod +x scholar.sh
 ./scholar.sh "Nama Peneliti" "YOUR_SERPAPI_KEY"
 
 ```
+Atau gunakan OpenAlex (gratis, tanpa SerpApi):
+```bash
+chmod +x openalex.sh
+./openalex.sh "0000-0002-1321-4564"                 # berdasarkan ORCID
+./openalex.sh "Nama Peneliti"                       # berdasarkan nama
+./openalex.sh --csv first_author_affiliations.csv   # semua ORCID dari langkah 1
+```
 
 
 3. **Analisis Perbandingan**:
@@ -75,6 +90,8 @@ Sistem akan dikembangkan untuk mendeteksi kata kunci institusi Indonesia (sepert
 ## ⚠️ Catatan
 
 * Pastikan penggunaan API Key SerpApi tetap dalam batas kuota gratis Anda.
+* `openalex.sh`: pencarian ORCID gratis; pencarian nama dibatasi ~100/hari, atau ~1000/hari dengan API key gratis (argumen terakhir, env `OPENALEX_API_KEY`, atau file `.env`, contoh di `.env.example`) dari [openalex.org](https://openalex.org/settings/api-key).
+* Afiliasi pada publikasi bukan tempat tinggal, dan pendanaan LPDP pada artikel bukan berarti penulisnya penerima beasiswa LPDP.
 * Skrip `lpdp.sh` saat ini mengambil 5 baris data terbaru secara default (dapat diubah pada variabel `ROWS`).
 * Skrip dibuat dengan menggunakan Claude dan sudah ditesting
 
